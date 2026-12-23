@@ -6,7 +6,7 @@ Build the runtime:
 
 bash  
 cd ~  
-git clone https://github.com/mudler/parakeet.cpp  
+git clone --recursive https://github.com/mudler/parakeet.cpp 
 cd parakeet.cpp  
 cmake -B build -DPARAKEET_BUILD_CLI=ON  
 cmake --build build -j$(nproc)  
