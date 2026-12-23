@@ -118,7 +118,7 @@ SPEECH_PAD_MS = 200
 
 segment_queue = queue.Queue()
 
-avoid =["Mm." ,"Okay." , "Yeah." , " Hmm." , "Bene."]
+avoid =["Mm." ,"Okay." , "Yeah." , "Hmm." , "Bene."]
 ```
 
 - `MIN_SILENCE_MS = 500`: Silero VAD waits for 500 ms (0.5 s) of continuous silence before declaring a speech segment finished (`"end"`). Prevents splitting sentences during brief natural pauses.
