@@ -387,12 +387,6 @@ Let's trace lines 122–133 carefully:
      - Resets `speech_buffer = []`.
      - `segment_queue.put(segment)` hands the completed audio segment off to the worker thread without blocking.
 
-### Subtle Engineering Insight (Great for Advanced Students)
-Notice what happens with `SPEECH_PAD_MS = 200` here:
-- `VADIterator` adjusts the **reported timestamp** `event['start']` backward by `speech_pad_ms`, *not* the raw audio samples you collect in your Python list `speech_buffer`!
-- Because `speech_buffer = [audio_chunk]` only starts saving chunks **at the moment `"start"` fires**, the first ~200 ms of soft consonant onset *before* the threshold trigger is not in `speech_buffer` unless you keep a small rolling pre-roll buffer (e.g., `collections.deque(maxlen=7)` for `7 × 32 ms = 224 ms`).
-- Meanwhile, at the **end**, `MIN_SILENCE_MS = 500` means you already record 500 ms of trailing audio before `"end"` fires!
-
 ---
 
 ## 5. Main Loop, Graceful Shutdown & Entry Point
