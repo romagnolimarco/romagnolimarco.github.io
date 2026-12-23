@@ -17,7 +17,7 @@ bash
 source ~/parakeet.cpp/venv/bin/activate   
 pip install -U "huggingface_hub[cli]"    
 mkdir -p models    
-huggingface-cli download mudler/parakeet-cpp-gguf tdt-0.6b-v3-q8_0.gguf --local-dir models/    
+hf download mudler/parakeet-cpp-gguf tdt-0.6b-v3-q8_0.gguf --local-dir models/    
 
 Sanity check:  
 
