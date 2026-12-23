@@ -1,3 +1,5 @@
+# Installation
+
 Part 1 — Parakeet TDT 0.6B v3 (Q8_0)
 
 Build the runtime:
