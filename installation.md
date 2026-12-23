@@ -14,14 +14,14 @@ cmake --build build -j$(nproc)
 Download the exact Q8_0 weights  
 
 bash  
-source ~/parakeet.cpp/venv/bin/activate 
-pip install -U "huggingface_hub[cli]"  
-mkdir -p models  
-huggingface-cli download mudler/parakeet-cpp-gguf tdt-0.6b-v3-q8_0.gguf --local-dir models/  
+source ~/parakeet.cpp/venv/bin/activate   
+pip install -U "huggingface_hub[cli]"    
+mkdir -p models    
+huggingface-cli download mudler/parakeet-cpp-gguf tdt-0.6b-v3-q8_0.gguf --local-dir models/    
 
-Sanity check:
+Sanity check:  
 
-bash
+bash  
 build/examples/cli/parakeet-cli transcribe \  
     --model models/tdt-0.6b-v3-q8_0.gguf \  
     --input /tmp/test.wav \  
