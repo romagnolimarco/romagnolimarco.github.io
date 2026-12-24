@@ -296,7 +296,7 @@ def callback(indata: np.ndarray, frames: int, time_info, status: sd.CallbackFlag
     audio_chunk = indata.flatten()
     ```
   - `indata.flatten()` turn a 2D array of shape `(512, 1)` into a 1D array of shape `(512,)`.
-  - `.copy()` allocates a brand-new NumPy array owned by Python so it stays safe inside `speech_buffer` and `segment_queue` after the callback returns. Without `.copy()`, every element in `speech_buffer` could end up pointing to overwritten buffer memory!
+  - `.flatten()` allocates a brand-new NumPy array owned by Python so it stays safe inside `speech_buffer` and `segment_queue` after the callback returns. 
 
 #### 2. `frames` (`int`) — *Not used in body, but required by signature*
 - Equals the number of audio frames in `indata` (i.e. `indata.shape[0]`, which is `512` here because `blocksize=512`).
