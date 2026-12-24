@@ -291,11 +291,11 @@ def callback(indata: np.ndarray, frames: int, time_info, status: sd.CallbackFlag
 - **Shape**: `(frames, channels)` → here `(512, 1)`.
 - **Dtype**: `float32` (matches `dtype="float32"`).
 - **Important memory lifetime detail**: `indata` wraps PortAudio's temporary C buffer for the duration of *this callback call only*. As soon as `callback` returns, PortAudio may overwrite that memory for the next audio block.
-  - That is why line 121 does:
+  - That is why line 106 does:
     ```python
-    audio_chunk = indata[:, 0].copy()
+    audio_chunk = indata.flatten()
     ```
-  - `indata[:, 0]` slices all rows of channel `0`, turning a 2D array of shape `(512, 1)` into a 1D array of shape `(512,)`.
+  - `indata.flatten()` turn a 2D array of shape `(512, 1)` into a 1D array of shape `(512,)`.
   - `.copy()` allocates a brand-new NumPy array owned by Python so it stays safe inside `speech_buffer` and `segment_queue` after the callback returns. Without `.copy()`, every element in `speech_buffer` could end up pointing to overwritten buffer memory!
 
 #### 2. `frames` (`int`) — *Not used in body, but required by signature*
