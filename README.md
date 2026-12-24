@@ -21,7 +21,7 @@ flowchart TB
     VAD -->|"'end' event: np.concatenate()"| Q[("queue.Queue()")]
     Q -->|".get() blocks until ready"| W["worker_loop() — Consumer Thread"]
     W -->|"Writes temp .wav"| TMP["tempfile + soundfile"]
-    TMP -->|"subprocess.run()"| ASR["parakeet-cli (CUDA ASR)"]
+    TMP -->|"subprocess.run()"| ASR["parakeet-cli (CUDA or CPU ASR)"]
     ASR -->|"stdout"| Out["Terminal Output"]
 ```
 
@@ -138,7 +138,7 @@ def transcribe_wav(path: str) -> str:
             "--model", PARAKEET_MODEL,
             "--input", path,
             "--lang", SOURCE_LANG_PARAKEET,
-            "--device", "cuda",
+            "--device", "cpu",
         ],
         capture_output=True,
         text=True,
@@ -218,6 +218,7 @@ def main():
 
     worker = threading.Thread(target=worker_loop, daemon=True)
     worker.start()
+    stop_event = threading.Event()
 ```
 
 - `load_silero_vad()` loads the pre-trained Silero VAD model weights.
@@ -342,7 +343,7 @@ def callback(indata: np.ndarray, frames: int, time_info, status: sd.CallbackFlag
 Let's trace lines 122–133 carefully:
 
 ```python
-        audio_chunk = indata[:, 0].copy()
+        audio_chunk = indata.flatten()
         event = vad_iterator(audio_chunk, return_seconds=False)
 
         if in_speech:
@@ -394,7 +395,7 @@ Let's trace lines 122–133 carefully:
 ```python
         try:
             while True:
-                sd.sleep(1000)
+                stop_event.wait()  # Blocks at 0% CPU until Ctrl+C (SIGINT)
         except KeyboardInterrupt:
             print("\nStopping...")
             segment_queue.put(None)
@@ -408,7 +409,7 @@ if __name__ == "__main__":
 
 - **`while True: sd.sleep(1000)`**:
   - Keeps the main thread alive inside the `with sd.InputStream(...)` block.
-  - `sd.sleep(1000)` sleeps for `1000` **milliseconds** (1 second)—using `0%` CPU instead of a busy `while True: pass` loop.
+  - `stop_event.wait()`  using `0%` CPU instead of a busy `while True: pass` loop.
 - **`except KeyboardInterrupt:`**:
   - Catches `Ctrl+C` cleanly instead of printing a traceback.
   - `segment_queue.put(None)` sends the sentinel value to wake up `worker_loop` and tell it to exit after finishing pending items.
