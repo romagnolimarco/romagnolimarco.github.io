@@ -29,8 +29,8 @@ FRAME_SIZE = int(SAMPLE_RATE * FRAME_MS / 1000)
 MIC_DEVICE_INDEX = 5   # set to an int from sd.query_devices() if the default is wrong
 
 PARAKEET_BIN = os.path.expanduser("~/parakeet.cpp/build/examples/cli/parakeet-cli")
-#PARAKEET_MODEL = os.path.expanduser("~/parakeet.cpp/models/tdt-0.6b-v3-q8_0.gguf")
-PARAKEET_MODEL = os.path.expanduser("~/parakeet.cpp/models/nemotron-3.5-asr-streaming-0.6b-q8_0.gguf")
+PARAKEET_MODEL = os.path.expanduser("~/parakeet.cpp/models/tdt-0.6b-v3-q8_0.gguf")
+#PARAKEET_MODEL = os.path.expanduser("~/parakeet.cpp/models/nemotron-3.5-asr-streaming-0.6b-q8_0.gguf")
 SOURCE_LANG_PARAKEET = "it"
 
 MIN_SILENCE_MS = 500
