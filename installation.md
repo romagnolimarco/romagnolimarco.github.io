@@ -5,6 +5,7 @@ Part 1 — Parakeet TDT 0.6B v3 (Q8_0)
 Build the runtime:
 
 bash  
+python3 -m venv ~/parakeet.cpp/venv
 cd ~  
 git clone --recursive https://github.com/mudler/parakeet.cpp 
 cd parakeet.cpp  
